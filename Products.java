@@ -9,6 +9,15 @@ public class Products {
         this.name = name;
         this.price = price;
         this.availability = availability;
+    }
 
+    public void displayDetails(){
+        System.out.println(id + " - " + name + " $ " + price);
+    }
+    public double lateFee(int lateDays){
+        return lateDays * 2.50;
+    }
+    public boolean isExpensive(double budget){
+        return price > budget;
     }
 }
