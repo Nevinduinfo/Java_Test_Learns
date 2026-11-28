@@ -19,5 +19,16 @@ public class Main {
 
         System.out.println(laptop.available);
         System.out.println(monitor.available);
+
+        //Task 2.4 — Reference variables
+        EquipmentItem backupItem = laptop;
+        backupItem.name = "HP Probook";
+
+        System.out.println(laptop.name);
+
+//      What is the printed name? HP Probook
+//      Did you create a fourth object? no its a reference of laptop object
+//      Why did the original laptop's name change? because its shared same identity of laptop object
+
     }
 }
