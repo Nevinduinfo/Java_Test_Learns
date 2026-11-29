@@ -33,7 +33,7 @@ public class Products {
     }
     public void setPrice(double price){
         if(price >= 0){
-            this.price = price;
+            this.price = price; //Validate entring value (Price cant be a negative value)
         } else {
             System.out.println("Invalid number");
         }
