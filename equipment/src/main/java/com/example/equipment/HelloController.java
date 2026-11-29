@@ -10,4 +10,19 @@ public class HelloController {
     public String hello(){
         return "Hello from SpringBoot";
     }
+
+    @GetMapping("/name")
+    public String getName(){
+        return "Kamal";
+    }
+
+    @GetMapping("/price")
+    public double getPrice(){
+        return 75000;
+    }
+
+    @GetMapping("/availability")
+    public boolean availability(){
+        return true;
+    }
 }
