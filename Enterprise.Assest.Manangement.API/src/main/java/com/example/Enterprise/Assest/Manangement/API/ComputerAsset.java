@@ -79,6 +79,70 @@ public class ComputerAsset {
         }
     }
 
+    public double calculateCurrentValue(){
+        double currentValue = (purchasePrice -  (purchasePrice *((double)10/100)*ageInYears));
+        if (currentValue >= 0){
+            return currentValue;
+        } else {
+            return 0;
+        }
+    }
+
+    public double calculateTotalOwnershipCost(){
+         return purchasePrice + totalRepairCost;
+    }
+
+    public double calculateRepairPercentage(){
+        if (purchasePrice == 0){
+            return 0.0;
+        } else {
+            return (totalRepairCost/purchasePrice)*100;
+        }
+    }
+
+    public boolean needsReplacement(){
+        if (ageInYears >= 5 | repairCount >= 3 | calculateRepairPercentage() >= 40){
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    public String getAssetCondition(){
+        if (needsReplacement()) {
+            return "Replace";
+        } else if (repairCount > 0) {
+            return "Needs Monitoring";
+        } else {
+            return "Good";
+        }
+    }
+
+    public void assignComputer(boolean assigned) {
+        if (!assigned){
+            this.assigned = assigned;
+        } else {
+            System.out.println("Already Assigned");
+        }
+    }
+
+    public void releaseComputer(boolean assigned) {
+        if (assigned) {
+            this.assigned = assigned;
+        } else {
+            System.out.println("No assignment done yet");
+        }
+    }
+
+    public void recordRepair(double cost){
+        if (cost >= 0){
+            repairCount += 1;
+            totalRepairCost += cost;
+        } else {
+            System.out.println("Invalid Repair Cost");
+        }
+    }
+
 
 }
 
