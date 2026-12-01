@@ -62,7 +62,7 @@ public class NetworkSwitch {
     }
 
     public double calculateUtilization(){
-        return (usedPorts/totalPorts)*100;
+        return ((double)usedPorts/totalPorts)*100;
     }
 
     public boolean isFullyOccupied(){
