@@ -5,24 +5,23 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 public class HelloController {
-
     @GetMapping("/hello")
     public String hello(){
-        return "Hello from SpringBoot";
+        return "Hello Spring Boot";
     }
 
     @GetMapping("/name")
-    public String getName(){
-        return "Kamal";
+    public String name(){
+        return "My name is Nevindu";
     }
 
-    @GetMapping("/price")
-    public double getPrice(){
-        return 75000;
+    @GetMapping("/salary")
+    public double salary(){
+        return 95000;
     }
 
-    @GetMapping("/availability")
-    public boolean availability(){
+    @GetMapping("/available")
+    public boolean available(){
         return true;
     }
 }
