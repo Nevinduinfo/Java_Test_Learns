@@ -19,6 +19,7 @@ public class ComputerAsset {
         this.assetId = assetId;
     }
 
+    //GETTERS
     public int getAssetId() {
         return assetId;
     }
@@ -45,6 +46,20 @@ public class ComputerAsset {
 
     public boolean isAssigned() {
         return assigned;
+    }
+
+
+    //SETTERS
+    public void setAssetId(int assetId){
+        this.assetId = assetId;
+    }
+
+    public void setModel(String model){
+        this.model = model;
+    }
+
+    public void setAssigned(boolean assigned){
+        this.assigned = assigned;
     }
 
     public void setPurchasePrice(double purchasePrice){
@@ -79,6 +94,8 @@ public class ComputerAsset {
         }
     }
 
+
+    //METHODS
     public double calculateCurrentValue(){
         double currentValue = (purchasePrice -  (purchasePrice *((double)10/100)*ageInYears));
         if (currentValue >= 0){
