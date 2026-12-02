@@ -4,6 +4,8 @@ public class Products {
     private double price;
     private boolean availability;
 
+
+    public Products(){}
     public Products(long id, String name, double price, boolean availability) {
         this.id= id;
         this.name = name;

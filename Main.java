@@ -1,12 +1,11 @@
+import java.util.List;
+import java.util.ArrayList;
+
 public class Main{
     public static void main(String[] args){
-        Products laptop = new Products(01L, "Laptop", 1999.99, true);
-        Products camera = new Products(02L, "Camera", 800, false);
+        List<Products> listProducts = new ArrayList<>();
+        listProducts.add(new Products(101,"Laptioi", 10111, true));
 
-        System.out.println(laptop.getAvailability());
-
-        System.out.println(laptop.getPrice());
-        laptop.setPrice(2500);
-        System.out.println(laptop.getPrice());
+        System.out.println(listProducts.get(0).getName());
     }
 }
