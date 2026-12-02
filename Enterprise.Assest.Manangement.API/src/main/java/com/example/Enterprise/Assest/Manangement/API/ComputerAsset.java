@@ -108,11 +108,11 @@ public class ComputerAsset {
         }
     }
 
-    public String getAssetCondition(){
+    public String getAssetCondition(String condition){
         if (needsReplacement()) {
             return "Replace";
         } else if (repairCount > 0) {
-            return "Needs Monitoring";
+            return " Needs Monitoring";
         } else {
             return "Good";
         }
@@ -120,7 +120,7 @@ public class ComputerAsset {
 
     public void assignComputer(boolean assigned) {
         if (!assigned){
-            this.assigned = assigned;
+            this.assigned = false;
         } else {
             System.out.println("Already Assigned");
         }
@@ -128,7 +128,7 @@ public class ComputerAsset {
 
     public void releaseComputer(boolean assigned) {
         if (assigned) {
-            this.assigned = assigned;
+            this.assigned = true;
         } else {
             System.out.println("No assignment done yet");
         }
