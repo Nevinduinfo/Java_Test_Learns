@@ -1,17 +1,21 @@
 package com.example.Products_Base_for_SETTERS_UNDERSTAND;
 
 import org.springframework.web.bind.annotation.*;
+import java.util.ArrayList;
+import java.util.List;
 
 @RestController
 public class ProductController {
-    @GetMapping("/product")
-    public Product getProduct(){
-        Product p1 = new Product(101L,"Laptop", 185000);
-        return p1;
+    private List<Product> listProcuts = new ArrayList<>();
+
+    @PostMapping("/products")
+    public Product addProduct(@RequestBody Product p){
+        listProcuts.add(p);
+        return p;
     }
 
-    @PostMapping("/product")
-    public Product addProduct(@RequestBody Product p){
-        return p;
+    @GetMapping("/products")
+    public List<Product> getProducts() {
+        return listProcuts;
     }
 }
